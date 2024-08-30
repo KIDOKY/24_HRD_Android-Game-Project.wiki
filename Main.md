@@ -70,3 +70,26 @@
 * 8. > getScore() 메서드는 카드 리스트를 기반으로 점수를 계산합니다. 에이스(A)는 1 또는 11로 계산되며, 점수가 21을 초과하면 에이스의 값을 1로 조정합니다.
 * 9. > resetScores() 메서드는 점수를 0으로 초기화하고 UI를 업데이트합니다.
 * 10. > Card 클래스는 카드의 값과 무늬를 저장하는 클래스입니다. toString() 메서드를 통해 카드 정보를 문자열로 반환합니다.
+
+***
+
+## 보드 미니 게임<코드설명>
+* activity_board_game.xml: LinearLayout을 사용하여 수직으로 요소들을 배치하고, TextView와 Button을 포함하여 제목, 설명, 게임 보드, 버튼을 배치합니다. 각 UI 요소는 사용자가 상호작용할 수 있도록 설정되어 있으며, 버튼 클릭 시 다른 액티비티로 전환할 수 있습니다. GridLayout은 보드 게임의 보드 영역을 정의하는데 사용됩니다.
+* BoardGameActivity.java: 
+1. 클래스 및 멤버 변수:
+* 1. > BOARD_SIZE: 보드의 크기를 정의하는 상수입니다. 이 경우 10x10 보드입니다.
+* 2. > SPECIAL_TILE_COUNT: 보너스 타일의 개수입니다.
+* 3. > OBSTACLE_TILE_COUNT: 장애물 타일의 개수입니다.
+* 4. > POWER_UP_TILE_COUNT: 파워업 타일의 개수입니다.
+* 5. > TELEPORT_TILE_COUNT: 텔레포트 타일의 개수입니다.
+* 6. > WIN_TILE: 골인 타일의 인덱스입니다.
+* 7. > gridLayout: 보드를 구성하는 GridLayout입니다.
+* 8. > rollDiceButton: 주사위를 굴리는 버튼입니다.
+* 9. > winnerMessageTextView: 승리 메시지를 표시하는 TextView입니다.
+* 10. > playerPosition: 플레이어의 현재 위치를 저장하는 변수입니다.
+* 11. > computerPosition: 컴퓨터의 현재 위치를 저장하는 변수입니다.
+* 12. > playerPower: 플레이어의 파워 상태를 저장하는 변수입니다. 기본값은 1입니다.
+* 13. > computerPower: 컴퓨터의 파워 상태를 저장하는 변수입니다. 기본값은 1입니다.
+* 14. > tiles: 보드의 타일을 나타내는 Button 배열입니다.
+* 15. > playerTurn: 현재 차례가 플레이어인지 여부를 나타내는 변수입니다.
+* 16. > tileTypes: 각 타일의 타입을 저장하는 배열입니다.
