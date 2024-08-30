@@ -10,28 +10,28 @@
 ## 틱택토 미니 게임<코드설명>
 * **activity_tic_tac_toe.xml**: 이 레이아웃은 ScrollView 안에 LinearLayout이 포함된 구조로 되어 있습니다. ScrollView는 사용자가 화면의 내용을 스크롤할 수 있게 해주며, 주로 많은 콘텐츠가 화면에 나타날 때 사용됩니다. LinearLayout은 세로 방향(vertical)으로 자식 요소들을 정렬합니다.
 * **TicTacToeActivity.java**: 
-1. 클래스 및 멤버 변수:
+1. **클래스 및 멤버 변수**:
 > buttons 배열은 9개의 버튼을 저장하는 배열입니다. 각 버튼은 게임의 격자 칸을 나타냅니다. board는 3x3 문자열 배열로, 현재 게임 상태를 저장합니다. 각 배열 요소는 "X", "O", 또는 null일 수 있습니다. currentPlayer는 현재 플레이어를 나타내며, "X" 또는 "O"입니다.
-2. onCreate 메서드:
+2. **onCreate 메서드**:
 > onCreate는 액티비티가 생성될 때 호출됩니다. 여기서 레이아웃을 설정하고 UI 요소를 초기화합니다.
 > buttons 배열의 각 요소를 레이아웃의 버튼들과 연결합니다.
 > 각 버튼에 클릭 리스너를 설정하여 사용자가 버튼을 클릭했을 때 onGridButtonClick 메서드를 호출합니다.
 > switchToBlackjackButton과 switchToBoardGameButton 버튼에도 클릭 리스너를 설정하여 다른 액티비티로 전환할 수 있게 합니다.
-3. onGridButtonClick 메서드:
+3. **onGridButtonClick 메서드**:
 > 사용자가 버튼을 클릭하면 호출됩니다. 클릭된 버튼의 인덱스에 따라 보드의 위치를 계산합니다.
 > 해당 칸이 비어 있으면 현재 플레이어의 기호("X" 또는 "O")를 설정하고, 버튼에 기호를 표시합니다.
 > 승리 조건을 검사하여 승리 시 알림을 표시하고 보드를 리셋합니다.
 > 보드가 가득 찼는지 검사하여 무승부 시 알림을 표시하고 보드를 리셋합니다.
 > 플레이어가 "O"일 때는 컴퓨터의 이동을 수행합니다.
-4. switchPlayer 메서드:
+4. **switchPlayer 메서드**:
 > 현재 플레이어를 "X"에서 "O"로 또는 그 반대로 변경합니다.
-5. computerMove 메서드: 
+5. **computerMove 메서드**: 
 > 컴퓨터의 이동을 처리합니다. 빈 칸을 찾을 때까지 무작위로 인덱스를 생성합니다. 빈 칸에 컴퓨터의 기호를 설정하고, 해당 버튼에 기호를 표시합니다. 승리 또는 무승부를 검사하고, 게임 결과에 따라 보드를 리셋합니다. 마지막으로 플레이어를 전환합니다.
-6. checkForWin 메서드: 
+6. **checkForWin 메서드**: 
 > 현재 플레이어의 승리 조건을 검사합니다. 행, 열, 대각선을 검사하여 승리를 확인합니다.
-7. isBoardFull 메서드: 
+7. **isBoardFull 메서드**: 
 > 보드가 가득 찼는지 검사합니다. 빈 칸이 있으면 false, 빈 칸이 없으면 true를 반환합니다.
-8. resetBoard 메서드: 
+8. **resetBoard 메서드**: 
 > 보드를 리셋하여 모든 버튼을 빈 상태로 돌리고, board 배열을 초기화하며, 현재 플레이어를 "X"로 설정합니다.
 
 ***
@@ -42,24 +42,24 @@
 * **strings.xml**: 앱에서 사용할 문자열 리소스를 정의합니다. app_name은 앱의 이름을 설정하며, _21은 블랙잭 게임의 규칙을 설명하는 문자열을 포함합니다.
 * **BlackjackGameActivity.java**: 
 주요 역할은 카드 게임의 로직을 처리하고, UI를 업데이트하며, 사용자 인터랙션을 관리하는 것입니다.
-1. 변수 선언:
+1. **변수 선언**:
 * 1. > deck: 카드 덱을 저장하는 리스트.
 * 2. > playerHand, dealerHand: 플레이어와 딜러의 손에 있는 카드들을 저장하는 리스트.
 * 3. > playerScoreText, dealerScoreText, resultText, playerCardsText, dealerCardsText: UI 요소를 참조하는 TextView 객체들.
 * 4. > playerScore, dealerScore: 플레이어와 딜러의 현재 점수를 저장하는 변수.
-2. onCreate 메서드:
+2. **onCreate 메서드**:
 > onCreate는 액티비티가 처음 생성될 때 호출됩니다. setContentView를 사용하여 레이아웃을 설정합니다.
-3. UI 요소 초기화:
+3. **UI 요소 초기화**:
 > UI 요소를 ID를 통해 찾고 변수에 할당합니다.
-4. 버튼 설정:
+4. **버튼 설정**:
 > 게임의 버튼들을 참조합니다.
-5. 카드 덱 초기화:
+5. **카드 덱 초기화**:
 > 카드 덱과 손에 있는 카드 리스트를 초기화합니다. initializeDeck() 메서드를 호출하여 카드 덱을 설정합니다.
-6. 버튼 클릭 리스너 설정:
+6. **버튼 클릭 리스너 설정**:
 > 각 버튼에 클릭 리스너를 설정하여 클릭 시 startGame(), hit(), stand() 메서드를 호출합니다.
-7. 게임 전환 버튼 설정:
+7. **게임 전환 버튼 설정**:
 > 틱택토 미니게임과 보드 미니게임으로 전환하는 버튼을 설정합니다. Intent를 사용하여 다른 액티비티를 시작합니다.
-8. 메서드 설명:
+8. **메서드 설명**:
 * 1. > initializeDeck() 메서드는 카드 덱을 초기화하고 섞습니다. 각 무늬와 값 조합으로 카드를 생성하여 deck 리스트에 추가합니다.
 * 2. > startGame() 메서드는 게임을 시작하는 메서드입니다. 플레이어와 딜러의 손을 초기화하고, 각자 2장의 카드를 나눠줍니다. 점수와 카드 텍스트를 업데이트합니다.
 * 3. > hit() 메서드는 플레이어가 카드를 추가로 받는 메서드입니다. 카드 추가 후 점수를 업데이트하고, 버스트(21 초과) 시 결과를 표시합니다.
@@ -74,9 +74,9 @@
 ***
 
 ## 보드 미니 게임<코드설명>
-* activity_board_game.xml: LinearLayout을 사용하여 수직으로 요소들을 배치하고, TextView와 Button을 포함하여 제목, 설명, 게임 보드, 버튼을 배치합니다. 각 UI 요소는 사용자가 상호작용할 수 있도록 설정되어 있으며, 버튼 클릭 시 다른 액티비티로 전환할 수 있습니다. GridLayout은 보드 게임의 보드 영역을 정의하는데 사용됩니다.
-* BoardGameActivity.java: 
-1. 클래스 및 멤버 변수:
+* **activity_board_game.xml**: LinearLayout을 사용하여 수직으로 요소들을 배치하고, TextView와 Button을 포함하여 제목, 설명, 게임 보드, 버튼을 배치합니다. 각 UI 요소는 사용자가 상호작용할 수 있도록 설정되어 있으며, 버튼 클릭 시 다른 액티비티로 전환할 수 있습니다. GridLayout은 보드 게임의 보드 영역을 정의하는데 사용됩니다.
+* **BoardGameActivity.java**: 
+1. **클래스 및 멤버 변수**:
 * 1. > BOARD_SIZE: 보드의 크기를 정의하는 상수입니다. 이 경우 10x10 보드입니다.
 * 2. > SPECIAL_TILE_COUNT: 보너스 타일의 개수입니다.
 * 3. > OBSTACLE_TILE_COUNT: 장애물 타일의 개수입니다.
@@ -93,3 +93,45 @@
 * 14. > tiles: 보드의 타일을 나타내는 Button 배열입니다.
 * 15. > playerTurn: 현재 차례가 플레이어인지 여부를 나타내는 변수입니다.
 * 16. > tileTypes: 각 타일의 타입을 저장하는 배열입니다.
+2. **onCreate**:
+* 1. > onCreate(Bundle savedInstanceState): 액티비티가 생성될 때 호출됩니다. UI를 설정하고, 게임 보드를 초기화합니다.
+* 2. > setContentView(R.layout.activity_board_game): 레이아웃 파일을 설정합니다.
+* 3. > findViewById(...): UI 요소를 찾습니다.
+* 4. > setupBoard(): 보드를 설정하고 타일을 초기화합니다.
+* 5. > rollDiceButton.setOnClickListener(...): 주사위를 굴릴 때 호출되는 리스너를 설정합니다.
+* 6. > Button switchToBlackjackGameButton 및 Button switchToTicTacToeButton: 다른 게임으로 전환하는 버튼을 설정합니다.
+3. **setupBoard**:
+* 1. > setupBoard(): 게임 보드를 설정하고, 타일을 배치합니다.
+* 2. > gridLayout.setRowCount(BOARD_SIZE) 및 gridLayout.setColumnCount(BOARD_SIZE): 보드의 행과 열 수를 설정합니다.
+* 3. > tiles 및 tileTypes 배열을 초기화합니다.
+* 4. > tileIndices 리스트를 생성하고 무작위로 섞습니다.
+* 5. > 특별 타일의 위치를 설정하고, 기본 타일로 나머지 타일을 설정합니다.
+* 6. > 각 타일을 GridLayout에 추가하고 배경 및 텍스트를 설정합니다.
+4. **setTileAppearance**:
+* 1. > setTileAppearance(Button cell, int index, int tileType): 각 타일의 외관을 설정합니다.
+* 2. > tileType에 따라 타일의 배경 색상과 텍스트를 설정합니다.
+* 3. > 보너스, 장애물, 파워업, 텔레포트 타일의 색상과 라벨을 설정합니다.
+5. **rollDice**:
+* 1. > rollDice(): 플레이어가 주사위를 굴리는 메소드입니다.
+* 2. > 주사위 결과를 생성하고, 플레이어의 위치를 업데이트합니다.
+* 3. > 플레이어가 보드의 끝에 도달하면 게임을 종료하고 승리를 알립니다.
+* 4. > 그렇지 않으면 특별 타일을 확인하고, 턴을 컴퓨터로 전환합니다.
+6. **computerTurn**:
+* 1. > computerTurn(): 컴퓨터가 주사위를 굴리는 메소드입니다.
+* 2. > 주사위 결과를 생성하고, 컴퓨터의 위치를 업데이트합니다.
+* 3. > 컴퓨터가 보드의 끝에 도달하면 게임을 종료하고 승리를 알립니다.
+* 4. > 그렇지 않으면 특별 타일을 확인하고, 턴을 플레이어로 전환합니다.
+7. **updatePlayerPositions**:
+* 1. > updatePlayerPositions(): 보드의 플레이어와 컴퓨터 위치를 업데이트합니다.
+* 2. > 플레이어와 컴퓨터의 현재 위치를 타일에 표시합니다.
+* 3. > 타일의 색상과 텍스트를 업데이트합니다.
+8. **checkSpecialTiles**:
+* 1. > checkSpecialTiles(boolean isPlayer): 현재 위치의 타일 유형에 따라 이벤트를 처리합니다.
+* 2. > 장애물 타일에서는 위치를 3칸 뒤로 이동합니다.
+* 3. > 파워업 타일에서는 이동 거리를 두 배로 증가시킵니다.
+* 4. > 텔레포트 타일에서는 랜덤 위치로 이동합니다.
+* 5. > 보너스 타일에서는 다시 주사위를 굴립니다.
+9. **endGame**:
+* 1. > endGame(int winner): 게임을 종료하고 승리 메시지를 표시합니다.
+* 2. > 승리 메시지를 winnerMessageTextView에 설정하고, 2초 후 게임 상태를 초기화합니다.
+* 3. > 플레이어와 컴퓨터의 위치와 파워 상태를 초기화하고, 보드를 업데이트합니다.
