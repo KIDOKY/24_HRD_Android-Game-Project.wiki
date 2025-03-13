@@ -1,1 +1,1 @@
-Welcome to the 24_HRD_Android-Game-Project wiki!
+24년도 HRD<AI 온디바이스 개발자 과정> 안드로이드 게임 프로젝트입니다.
